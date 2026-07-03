@@ -3,634 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jacob Yousif</title>
+    <title>Jacob Yousif - About & Contact</title>
     <link rel="icon" type="image/png" href="favicon-32x32.png">
-
-    <style>
-        :root {
-            --bg: #0f172a;
-            --card-bg: #1e293b;
-            --text: #f8fafc;
-            --accent: #38bdf8; /* Vibrant Cyan */
-            --secondary: #94a3b8;
-            --border: #334155;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        /* Updated Header Layout */
-        header {
-            padding: 100px 0 2rem 0; /* Increased top padding to clear the fixed nav */
-            border-bottom: 1px solid var(--border);
-        }
-
-        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #fff; }
-        .subtitle { color: var(--accent); font-weight: 600; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; }
-
-        section { margin-top: 4rem; }
-        h2 { 
-            font-size: 1.25rem; 
-            color: var(--secondary); 
-            text-transform: uppercase; 
-            letter-spacing: 2px;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-        }
-        h2::after {
-            content: "";
-            flex: 1;
-            margin-left: 1rem;
-            height: 1px;
-            background: var(--border);
-        }
-
-        .education-card, .project-card {
-            background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-            border: 1px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .education-card:hover, .project-card:hover {
-            border-color: var(--accent);
-            transform: translateY(-3px);
-        }
-
-        .item-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
-        .title { color: var(--accent); font-weight: 600; font-size: 1.1rem; }
-        .date { color: var(--secondary); font-size: 0.9rem; }
-
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-        }
-
-        .skill-tag {
-            background: #2d3748;
-            color: var(--accent);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border: 1px solid var(--border);
-        }
-
-        a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
-        a:hover { opacity: 0.8; text-decoration: underline; }
-
-        .footer {
-            text-align: center;
-            padding: 4rem 2rem 2rem 2rem;
-            font-size: 0.8rem;
-            color: var(--secondary);
-        }
-
-        /* 1. Add smooth scrolling to the whole page */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* 2. Style the navigation bar */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 23, 42, 0.9); /* Matches your dark theme with slight transparency */
-            backdrop-filter: blur(10px); /* Adds a modern frosted-glass effect */
-            border-bottom: 1px solid #334155;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 2rem;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-links a {
-            color: #94a3b8;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #38bdf8; /* Uses your accent blue */
-        }
-
-        /* 3. Add an offset to your sections so the nav doesn't cover the titles */
-        section {
-            padding-top: 80px; 
-            margin-top: -20px;
-        }
-
-        .header-content {
-            display: flex;
-            flex-direction: row;    /* Force side-by-side */
-            align-items: center;    /* Align image and text vertically */
-            justify-content: flex-start;
-            gap: 3rem;              /* Space between image and name */
-        }
-
-        .profile-pic {
-            width: 200px;           /* Fixed width */
-            height: 250px;          /* Fixed height - maintains a professional rectangular look */
-            object-fit: cover;      /* CRITICAL: Crops the high-res image instead of squishing it */
-            
-            /* Quality Fixes for High-Res Downscaling */
-            image-rendering: auto; 
-            border: 3px solid var(--accent);
-            border-radius: 8px;     /* Subtle rounded corners instead of a circle for better quality */
-            flex-shrink: 0;         /* Stops the image from being pushed/shrunk */
-        }
-
-        .header-text {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .header-text h1 {
-            margin: 0;              /* Remove default margins pushing text away */
-        }
-
-        /* Mobile Responsive Fix */
-        @media (max-width: 700px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-                padding-top: 20px;
-            }
-        }
-
-        #backToTop {
-            display: none;             /* Hidden by default */
-            position: fixed;           /* Fixed position */
-            bottom: 30px;              /* 30px from the bottom */
-            right: 30px;               /* 30px from the right */
-            z-index: 1100;             /* Sits above the nav bar */
-            border: none;              /* No borders */
-            outline: none;             /* No outline */
-            background-color: var(--accent); /* Uses your blue theme color */
-            color: white;              /* Arrow color */
-            cursor: pointer;           /* Pointer cursor on hover */
-            padding: 15px;             /* Some padding */
-            border-radius: 50%;        /* Makes it a circle */
-            font-size: 20px;           /* Size of the arrow */
-            font-weight: bold;
-            width: 50px;
-            height: 50px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s, background-color 0.2s;
-        }
-
-        #backToTop:hover {
-            background-color: #0ea5e9; /* Slightly darker blue on hover */
-            transform: scale(1.1);     /* Slightly grows on hover */
-        }
-
-        .view-code-btn {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 0.6rem 1.2rem;
-            background-color: transparent;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .view-code-btn:hover {
-            background-color: var(--accent);
-            color: var(--bg); /* Flips text color to the dark background color */
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
-            text-decoration: none; /* Ensures no underline on hover */
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            padding: 1.25rem 1.5rem; /* Slightly slimmer padding for a cleaner look */
-            border-radius: 12px;
-            margin-bottom: 1rem;
-            border: 1px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between; /* This pushes the title to the left and button to the right */
-            align-items: center;           /* Keeps them vertically centered with each other */
-        }
-
-        .view-code-btn {
-            display: inline-block;
-            padding: 0.5rem 1rem;
-            background-color: transparent;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            margin-top: 0; /* Removed margin-top since there is no description */
-        }
-
-        /* Hover effect remains the same */
-        .view-code-btn:hover {
-            background-color: var(--accent);
-            color: var(--bg);
-            transform: translateY(-2px);
-        }
-
-        .project-desc {
-            margin: 1rem 0;
-            color: var(--secondary);
-            font-size: 0.95rem;
-        }
-
-        .project-gallery {
-            display: flex;
-            gap: 1rem;
-            overflow-x: auto;      /* This creates the slider bar */
-            padding-bottom: 1rem;  /* Space for the scrollbar */
-            scrollbar-width: thin; /* Slimmer scrollbar for Firefox */
-            scrollbar-color: var(--accent) var(--card-bg);
-        }
-
-        .project-gallery img {
-            height: 200px;         /* Keeps all images the same height */
-            width: auto;           /* Maintains aspect ratio */
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            flex-shrink: 0;        /* Prevents images from squishing */
-        }
-
-        /* Custom Scrollbar for Chrome/Safari/Edge */
-        .project-gallery::-webkit-scrollbar {
-            height: 8px;
-        }
-
-        .project-gallery::-webkit-scrollbar-track {
-            background: var(--card-bg);
-            border-radius: 10px;
-        }
-
-        .project-gallery::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 10px;
-        }
-
-        .project-gallery::-webkit-scrollbar-thumb:hover {
-            background: var(--accent);
-        }
-
-        /* The Modal Background */
-        .modal {
-            display: none; /* Hidden by default */
-            position: fixed;
-            z-index: 2000; /* Sits on top of EVERYTHING else */
-            padding-top: 100px;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(15, 23, 42, 0.95); /* Deep dark blue with high opacity */
-            backdrop-filter: blur(5px);
-        }
-        
-        /* The actual image in the popup */
-        .modal-content {
-            margin: auto;
-            display: block;
-            max-width: 85%;
-            max-height: 80vh;
-            border-radius: 8px;
-            box-shadow: 0 0 30px rgba(0,0,0,0.5);
-            animation: zoomIn 0.3s;
-        }
-        
-        @keyframes zoomIn {
-            from {transform: scale(0.9); opacity: 0;}
-            to {transform: scale(1); opacity: 1;}
-        }
-        
-        /* The Close Button */
-        .close {
-            position: absolute;
-            top: 30px;
-            right: 50px;
-            color: var(--text);
-            font-size: 40px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        
-        .close:hover {
-            color: var(--accent);
-        }
-        
-        /* Make your gallery images look clickable */
-        .project-gallery img {
-            cursor: pointer;
-            transition: 0.3s;
-        }
-        
-        .project-gallery img:hover {
-            opacity: 0.8;
-            border-color: var(--accent);
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <nav class="animate-init-down">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">About & Contact</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="competitions.html">Competitions</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="skills.html">Skills</a></li>
+            </ul>
+        </div>
+    </nav>
 
     <div class="container">
         <header>
-            <div class="container"> <div class="header-content">
-                <img src="headshot fr.jpg" alt="Profile" class="profile-pic">
+            <div class="header-content">
+                <img src="headshot fr.jpg" alt="Profile" class="profile-pic animate-init-down">
                 
-                <div class="header-text">
+                <div class="header-text animate-init-up">
                     <h1>Jacob Yousif</h1>
                     <p class="subtitle">ABOUT ME</p>
-                    <p style="color: var(--secondary); max-width: 500px;">
-                        I am a <strong>Junior</strong> at the University of Detroit Mercy studying <strong>Computer Science</strong> with a minor in <strong>Business</strong>. <br>Experienced with <Strong>AI</Strong>, <Strong>Python</Strong>, <Strong>Java</Strong>, <Strong>C++</Strong>, and more.<br>Work experience in research focusing on <Strong>Artificial Intelligence</Strong>.</p>
+                    <p style="color: var(--secondary); max-width: 500px; min-height: 150px;">
+                        I am a <strong>Senior</strong> at the University of Detroit Mercy studying <strong>Computer Science</strong> with a minor in <strong>Business</strong>. <br>Experienced with <strong>AI</strong>, <strong>Python</strong>, <strong>SQL</strong>, <strong>Java</strong>, <strong>C++</strong>, and more.<br>Work experience in research focusing on <strong>Artificial Intelligence</strong>, and in industry focusing on <strong>SQL</strong>. <br><br><br>
+                        Beyond academics, I am deeply committed to community service. I traveled to Medellin, Colombia with <a href="https://filterofhope.org/" target="_blank"><strong>Filter of Hope</strong></a> to assemble and distribute clean water filtration systems to families in need and teach them about the good news of Jesus Christ. Locally, I've helped fight against food insecurity by supporting distribution logistics at <a href="https://www.gcfb.org/" target="_blank"><strong>Gleaners Community Food Bank</strong></a>, and I've supported early childhood education through my volunteer work at <a href="https://www.focushope.edu/" target="_blank"><strong>Focus: HOPE Center for Children</strong></a>.
                     </p>
                 </div>
             </div>
-        </div>
         </header>
 
-        <nav>
-            <div class="nav-container">
-                <ul class="nav-links">
-                    <li><a href="#education">Education</a></li>
-                    <li><a href="#research">Research</a></li>
-                    <li><a href="#competitions">Competitions</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </div>
-        </nav>
+        <!-- Add this section inside the container in index.html, right below your header -->
 
-        <section id="education">
-            <h2>Education</h2>
-            <div class="education-card">
-                <div class="item-header">
-                    <span class="title">University of Detroit Mercy</span>
-                    <span class="date">Expected May 2027</span>
-                </div>
-                <div style="font-weight: 500;">B.S. in Computer Science, Minor in Business Administration</div>
-                <p style="font-size: 0.9rem; color: var(--secondary); margin-top: 0.5rem;">
-                    <strong>Core Focus:</strong> Programming, Artificial Intelligence, Software Design, and Core Business Skills <br>
-                    <strong>GPA:</strong> 3.64
-                </p>
-            </div>
-        </section>
-
-        <section id="research">
-            <h2>Research Projects</h2>
-            <div class="project-card">
-                <div class="item-header">
-                    <span class="title">Undergraduate Research Fellow Internship</span>
-                </div>
-                <p>Utilized pyBKT, a Python library for Bayesian Knowledge Tracing, to model student learning and predict knowledge mastery over time. Generated, cleaned, and analyzed large synthetic educational datasets using ChatGPT API, Python, and Pandas. Presented findings at the November 2025 UDM Engineering & Science Research Symposium and will present at the April 2026 UDM Celebration of Scholarly Achievement (CSACE).
-                </p>
-                <a href="https://github.com/snyderc6/AI-ILE-Research" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
-            </div>
-        </section>
-
-        <section id="competitions">
-            <h2>Competitive Programming Competitions</h2>
-            <div class="project-card">
-                <div class="item-header">
-                    <span class="title">International Collegiate Programming Contest (ICPC)</span>
-                </div>
-                <p>Represented University of Detroit Mercy as part of a three-person team solving complex algorithmic and data structure challenges in C++ and Python under tight time constraints.
-                </p>
-
-                <div class="project-gallery">
-                    <img src="ICPC4.JPG" alt="Group Photo" onclick="openModal(this)">
-                    <img src="ICPC1.JPG" alt="Candid Group Photo" onclick="openModal(this)">
-                    <img src="ICPC2.JPG" alt="Candid Group Photo" onclick="openModal(this)">
-                    <img src="ICPC3.JPG" alt="Candid Group Photo" onclick="openModal(this)">
-                    <img src="ICPC5.JPG" alt="C++ Inventor (Dr. Bjarne Stroustrup) Speaking" onclick="openModal(this)">
+        <section id="gallery" class="scroll-reveal">
+            <h2>Moments</h2>
+            <div class="scrolling-gallery-container">
+                <!-- The track contains TWO identical sets of images to create a seamless loop -->
+                <div class="scrolling-gallery-track">
+                    <!-- Set 1 -->
+                    <img src="IMG_0396.JPEG" alt="Jacob standing in front of sunset" onclick="openModal(this)">
+                    <img src="IMG_1162_Original.jpg" alt="Group at Colombia" onclick="openModal(this)">
+                    <img src="IMG_4599_Original.JPEG" alt="UDM Group at Colombia" onclick="openModal(this)">
+                    <img src="IMG_7593.jpeg" alt="UDM Group at Colombia" onclick="openModal(this)">
+                    <img src="IMG_4292.JPG" alt="Jacob Presenting his Research" onclick="openModal(this)">
+                    <img src="IMG_6070.jpeg" alt="Jacob and Group Presenting their Research" onclick="openModal(this)">
+                    <img src="IMG_6777.JPEG" alt="Jacob at UDM award ceremony" onclick="openModal(this)">
+                    <img src="IMG_7958.JPEG" alt="Jacob at UDM award ceremony" onclick="openModal(this)">
+                    <img src="IMG_5741.jpeg" alt="Jacob in France with Panda statue" onclick="openModal(this)">
+                    <img src="IMG_4834.JPG" alt="Jacob sitting in small group" onclick="openModal(this)">
+                    
+                    <!-- Set 2 (Exact duplicate of Set 1) -->
+                    <img src="IMG_0396.JPEG" alt="Jacob standing in front of sunset" onclick="openModal(this)">
+                    <img src="IMG_1162_Original.jpg" alt="Group at Colombia" onclick="openModal(this)">
+                    <img src="IMG_4599_Original.JPEG" alt="UDM Group at Colombia" onclick="openModal(this)">
+                    <img src="IMG_7593.jpeg" alt="UDM Group at Colombia" onclick="openModal(this)">
+                    <img src="IMG_4292.JPG" alt="Jacob Presenting his Research" onclick="openModal(this)">
+                    <img src="IMG_6070.jpeg" alt="Jacob and Group Presenting their Research" onclick="openModal(this)">
+                    <img src="IMG_6777.JPEG" alt="Jacob at UDM award ceremony" onclick="openModal(this)">
+                    <img src="IMG_7958.JPEG" alt="Jacob at UDM award ceremony" onclick="openModal(this)">
+                    <img src="IMG_5741.jpeg" alt="Jacob in France with Panda statue" onclick="openModal(this)">
+                    <img src="IMG_4834.JPG" alt="Jacob sitting in small group" onclick="openModal(this)">
                 </div>
             </div>
         </section>
 
-        <section id="projects">
-            <h2>Relevant Projects</h2>
-
-            <div class="project-card">
-                <div class="item-header">
-                    <span class="title">Chess AI Bot</span>
-                </div>
-                <p>Programmed a chess AI bot with the user of Large Language Models to learn more about Python and how AIs function. The user is able to play a full chess game against the bot. The more full games the bot plays, the more it learns.
-                </p>
-                <a href="https://github.com/jacob-yousif/AI-Generated-Chess-Bot" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
-            </div>
-
-            <div class="project-card">
-                <div class="item-header">
-                    <span class="title">AI Generated Escape Room Game</span>
-                </div>
-                <p>Utilized Large Language Models (LLMs) to generate a real-time escape room game. The 2D game consisted of puzzles, an active threat, an inventory system, and a time limit. Optimized API prompt engineering to minimize bugs and ensure puzzles were logically sound.
-                </p>
-                <a href="https://github.com/jacob-yousif/AI-Game-Java" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
-            </div>
-
-            <div class="project-card">
-                <div class="item-header">
-                    <span class="title">Fictional Restaurant Website</span>
-                </div>
-                <p>Developed a website that a fictional restaurant may use. The website features a home page, menu, reviews from customers, and a contact page.
-                </p>
-                <a href="https://github.com/jacob-yousif/Fictional-Restaurant-Website-HTML" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
-            </div>
-
-            <div class="project-card">
-                <div class="item-header">
-                    <span class="title">Hangman</span>
-                </div>
-                <p>Developed a JavaFX program displaying a GUI that selects a word at random and allows the user to guess letters until they guess the word, or complete the hangman.
-                </p>
-                <a href="https://github.com/jacob-yousif/Hangman-Java" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
-            </div>
-
-            <div class="project-card">
-                <div class="item-header">
-                    <span class="title">Library Management System</span>
-                </div>
-                <p>Wrote a C++ program enabling users to check out, search for, and return books, while allowing administrators to manage users and library inventory.
-                </p>
-                <a href="https://github.com/jacob-yousif/Library-Management-System-ProgrammingII" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
-            </div>
-
-            <div class="project-card">
-                <div class="item-header">
-                    <span class="title">Theater Seating</span>
-                </div>
-                <p>Developed a C++ program allowing users to purchase tickets, view a seating chart, and access specific seat details, displaying strong problem-solving and software development skills.
-                </p>
-                <a href="https://github.com/jacob-yousif/Theater-Seating-ProgrammingI" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
-            </div>
-
-            <div id="more-projects" style="display: none;">
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Pizza Builder App</span>
-                        <a href="https://github.com/jacob-yousif/Pizza-Java" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Avengers Seating System</span>
-                        <a href="https://github.com/jacob-yousif/Seat-the-Avengers-Data-Structures" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Battery Program/span>
-                        <a href="https://github.com/jacob-yousif/Battery-Python" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Rock Collector Game</span>
-                        <a href="https://github.com/jacob-yousif/Rock-Collector-Java" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Wizard Bank System</span>
-                        <a href="https://github.com/jacob-yousif/Wizard-Bank-Data-Structures" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Hourglass System</span>
-                        <a href="https://github.com/jacob-yousif/Hourglass-Java" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Course Registration System</span>
-                        <a href="https://github.com/jacob-yousif/Course-Registration-System-ProgrammingII" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Text-Based Adventure Game</span>
-                        <a href="https://github.com/udm-w25-csse-1720/project-2-adventure-game-Jacobi421" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Pig Dice Game</span>
-                        <a href="https://github.com/jacob-yousif/Dice-Game-ProgrammingI" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-header">
-                        <span class="title">Dice Roll Doubles Game</span>
-                        <a href="https://github.com/jacob-yousif/Dice-Roll-Doubles-ProgrammingI" target="_blank" class="view-code-btn">View Code</a>
-                    </div>
-                </div>
-            </div>
-        
-            <div style="text-align: center; margin-top: 2rem;">
-                <button id="view-more-btn" onclick="toggleProjects()" class="view-code-btn" style="cursor: pointer;">
-                    View More Projects
-                </button>
-            </div>
-
-        </section>
-
-        <section id="skills">
-            <h2>Technical Proficiencies</h2>
-            <div class="skills-container">
-                <span class="skill-tag">Advanced Excel</span>
-                <span class="skill-tag">Competitive Programming & Algorithmic Design</span>
-                <span class="skill-tag">CSS</span>
-                <span class="skill-tag">C++</span>
-                <span class="skill-tag">Database Systems</span>
-                <span class="skill-tag">Data Management</span>
-                <span class="skill-tag">Deep Research</span>
-                <span class="skill-tag">HTML</span>
-                <span class="skill-tag">Java</span>
-                <span class="skill-tag">JavaFX</span>
-                <span class="skill-tag">JavaScript</span>
-                <span class="skill-tag">Prompt Engineering</span>
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">SQL</span>
-            </div>
-        </section>
-
-        <section id="contact">
+        <section id="contact" class="scroll-reveal">
             <h2>Connect</h2>
-            <p>Currently open to undergraduate research opportunities and summer internships.</p>
-            <p><strong>Email:</strong> <a href="jacobyousif10@gmail.com">jacobyousif10@gmail.com</a></p>
+            <p>Currently open to full-time jobs and research opportunities.</p>
+            <p><strong>Email:</strong> <a href="mailto:jacobyousif10@gmail.com">jacobyousif10@gmail.com</a></p>
             <p><strong>Professional:</strong> <a href="https://www.linkedin.com/in/-jacobyousif/">LinkedIn Profile</a></p>
             <p><strong>Professional:</strong> <a href="https://github.com/jacob-yousif">GitHub Profile</a></p>
         </section>
 
         <button onclick="scrollToTop()" id="backToTop" title="🖱️ Scroll to the Top!">↑</button>
-
-        <div class="footer">
-            &copy; 2026 Jacob Yousif. Created with GitHub Pages.
-        </div>
     </div>
+
+    <!-- Add the modal HTML to the bottom of index.html, just above the footer, if it is not already there -->
 
     <div id="imageModal" class="modal">
         <span class="close" onclick="closeModal()">&times;</span>
@@ -638,67 +91,11 @@
         <div id="caption"></div>
     </div>
 
+    <div class="footer">
+        &copy; 2026 Jacob Yousif. Created with GitHub Pages.
+    </div>
+
+    <script src="port.js"></script>
 </body>
-
-<script>
-    // Get the button
-    const mybutton = document.getElementById("backToTop");
-
-    // When the user scrolls down 300px from the top, show the button
-    window.onscroll = function() {
-        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-            mybutton.style.display = "block";
-        } else {
-            mybutton.style.display = "none";
-        }
-    };
-
-    // When the user clicks, scroll to the top smoothly
-    function scrollToTop() {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-    }
-
-    function toggleProjects() {
-        const moreProjects = document.getElementById("more-projects");
-        const btn = document.getElementById("view-more-btn");
-
-        if (moreProjects.style.display === "none") {
-            moreProjects.style.display = "block";
-            btn.style.display = "none"; // Hides the button after use
-        }
-    }
-
-    function openModal(imgElement) {
-        var modal = document.getElementById("imageModal");
-        var modalImg = document.getElementById("expandedImg");
-        var captionText = document.getElementById("caption");
-
-        modal.style.display = "block";
-        modalImg.src = imgElement.src; // Copies the clicked image path
-        captionText.innerHTML = imgElement.alt; // Uses the 'alt' text as a title
-    }
-
-    function closeModal() {
-        document.getElementById("imageModal").style.display = "none";
-    }
-
-    // Close the modal if user clicks anywhere outside the image
-    window.onclick = function(event) {
-        var modal = document.getElementById("imageModal");
-        if (event.target == modal) {
-            modal.style.display = "none";
-        }
-    }
-</script>
-
 </html>
-
-
-
-
-
-
-
+<!-- index.html -->

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacob Yousif - Competitions</title>
+    <link rel="icon" type="image/png" href="favicon-32x32.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="animate-init-down">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">About & Contact</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="competitions.html" class="active">Competitions</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="skills.html">Skills</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="competitions" class="animate-init-up">
+            <h2>Competitive Programming Competitions</h2>
+            <div class="project-card">
+                <div class="item-header">
+                    <span class="title">International Collegiate Programming Contest (ICPC)</span>
+                    <span class="date">November 2025</span>
+                </div>
+                <p>Represented University of Detroit Mercy as part of a three-person team solving complex algorithmic and data structure challenges in C++ and Python under tight time constraints.
+                </p>
+
+                <div class="project-gallery">
+                    <img src="ICPC4.JPG" alt="Group Photo" onclick="openModal(this)">
+                    <img src="ICPC1.JPG" alt="Candid Group Photo" onclick="openModal(this)">
+                    <img src="ICPC2.JPG" alt="Candid Group Photo" onclick="openModal(this)">
+                    <img src="ICPC3.JPG" alt="Candid Group Photo" onclick="openModal(this)">
+                    <img src="ICPC5.JPG" alt="C++ Inventor (Dr. Bjarne Stroustrup) Speaking" onclick="openModal(this)">
+                </div>
+            </div>
+        </section>
+
+        <button onclick="scrollToTop()" id="backToTop" title="🖱️ Scroll to the Top!">↑</button>
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="expandedImg">
+        <div id="caption"></div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Jacob Yousif. Created with GitHub Pages.
+    </div>
+
+    <script src="port.js"></script>
+</body>
+</html>
+<!-- competitions.html -->
