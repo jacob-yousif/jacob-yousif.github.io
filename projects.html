@@ -18,6 +18,7 @@
                 <li><a href="competitions.html">Competitions</a></li>
                 <li><a href="projects.html" class="active">Projects</a></li>
                 <li><a href="skills.html">Skills</a></li>
+                <li><a href="resume.html">Resume</a></li>
             </ul>
         </div>
     </nav>
@@ -32,6 +33,13 @@
                 </div>
                 <p>This project explores a tactile way to play digital sports by building a baseball simulator that uses a controller for a physical bat. Using a Raspberry Pi and an IMU sensor, we developed a system that tracks real-world motion and translates it into a Python-based game. Instead of just pressing a button to swing, the player physically mimics a batting motion; the sensor captures the acceleration, angular velocity, and rotational coordinates, which the software then processes to determine if the hit was a home run or a foul ball.
                 </p>
+                <div class="project-gallery">
+                    <img src="IMG_6070.jpeg" alt="Jacob and Group Presenting their Research" onclick="openModal(this)">
+                    <img src="SMUBB1.png" alt="Motion Controlled Baseball - Batter Waiting for Pitch" onclick="openModal(this)">
+                    <img src="SMUBB2.png" alt="Motion Controlled Baseball - Missed Swing Feedback" onclick="openModal(this)">
+                    <img src="SMUBB3.png" alt="Motion Controlled Baseball - Bat Contact Mid-Swing" onclick="openModal(this)">
+                    <img src="SMUBB4.png" alt="Motion Controlled Baseball - Follow-Through Hit" onclick="openModal(this)">
+                </div>
                 <a href="https://github.com/jacob-yousif/Python-Project" target="_blank" class="view-code-btn">
                     View Code
                 </a>
@@ -43,6 +51,10 @@
                 </div>
                 <p>Programmed a chess AI bot with the user of Large Language Models to learn more about Python and how AIs function. The user is able to play a full chess game against the bot. The more full games the bot plays, the more it learns.
                 </p>
+                <div class="project-gallery">
+                    <img src="Chess1.png" alt="Chess AI Bot - Starting Position" onclick="openModal(this)">
+                    <img src="Chess2.png" alt="Chess AI Bot - Mid-Game Position" onclick="openModal(this)">
+                </div>
                 <a href="https://github.com/jacob-yousif/AI-Generated-Chess-Bot" target="_blank" class="view-code-btn">
                     View Code
                 </a>
@@ -65,6 +77,11 @@
                 </div>
                 <p>Utilized Large Language Models (LLMs) to generate a real-time escape room game. The 2D game consisted of puzzles, an active threat, an inventory system, and a time limit. Optimized API prompt engineering to minimize bugs and ensure puzzles were logically sound.
                 </p>
+                <div class="project-gallery">
+                    <img src="Escape1.png" alt="AI Generated Escape Room Game - 2D Map, Puzzles, and Patrolling Threat" onclick="openModal(this)">
+                    <img src="Escape2.png" alt="AI Generated Escape Room Game - Unlocking Doors with Collected Key" onclick="openModal(this)">
+                    <img src="Escape3.png" alt="AI Generated Escape Room Game - Caught by Active Threat (Game Over)" onclick="openModal(this)">
+                </div>
                 <a href="https://github.com/jacob-yousif/AI-Game-Java" target="_blank" class="view-code-btn">
                     View Code
                 </a>
@@ -76,6 +93,12 @@
                 </div>
                 <p>Developed a website that a fictional restaurant may use. The website features a home page, menu, reviews from customers, and a contact page.
                 </p>
+                <div class="project-gallery">
+                    <img src="Web1.png" alt="Fictional Restaurant Website - Home Page" onclick="openModal(this)">
+                    <img src="Web2.png" alt="Fictional Restaurant Website - Hours & Contact Section" onclick="openModal(this)">
+                    <img src="Web3.png" alt="Fictional Restaurant Website - Lunch and Dinner Menu" onclick="openModal(this)">
+                    <img src="Web4.png" alt="Fictional Restaurant Website - Customer Reviews & Form" onclick="openModal(this)">
+                </div>
                 <a href="https://github.com/jacob-yousif/Fictional-Restaurant-Website-HTML" target="_blank" class="view-code-btn">
                     View Code
                 </a>
@@ -87,6 +110,11 @@
                 </div>
                 <p>Developed a JavaFX program displaying a GUI that selects a word at random and allows the user to guess letters until they guess the word, or complete the hangman.
                 </p>
+                <div class="project-gallery">
+                    <img src="Hangman1.png" alt="Hangman Game - Starting Screen" onclick="openModal(this)">
+                    <img src="Hangman2.png" alt="Hangman Game - Mid-Game Guessing" onclick="openModal(this)">
+                    <img src="Hangman3.png" alt="Hangman Game - Winning the Game" onclick="openModal(this)">
+                </div>
                 <a href="https://github.com/jacob-yousif/Hangman-Java" target="_blank" class="view-code-btn">
                     View Code
                 </a>
@@ -215,6 +243,12 @@
         </section>
 
         <button onclick="window.scrollToTop()" id="backToTop" title="🖱️ Scroll to the Top!">↑</button>
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="expandedImg">
+        <div id="caption"></div>
     </div>
 
     <div class="footer">

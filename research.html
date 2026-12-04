@@ -18,6 +18,7 @@
                 <li><a href="competitions.html">Competitions</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="skills.html">Skills</a></li>
+                <li><a href="resume.html">Resume</a></li>
             </ul>
         </div>
     </nav>
@@ -43,6 +44,9 @@
                 </div>
                 <p>Utilized pyBKT, a Python library for Bayesian Knowledge Tracing, to model student learning and predict knowledge mastery over time. Generated, cleaned, and analyzed large synthetic educational datasets using ChatGPT API, Python, and Pandas. Presented findings at the November 2025 UDM Engineering & Science Research Symposium and will present at the April 2026 UDM Celebration of Scholarly Achievement (CSACE).
                 </p>
+                <div class="project-gallery">
+                    <img src="IMG_4292.JPG" alt="Jacob Presenting his Research" onclick="openModal(this)">
+                </div>
                 <a href="https://github.com/snyderc6/AI-ILE-Research" target="_blank" class="view-code-btn">
                     View Code
                 </a>
@@ -50,6 +54,12 @@
         </section>
 
         <button onclick="scrollToTop()" id="backToTop" title="🖱️ Scroll to the Top!">↑</button>
+    </div>
+
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="expandedImg">
+        <div id="caption"></div>
     </div>
 
     <div class="footer">

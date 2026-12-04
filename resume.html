@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacob Yousif - Resume</title>
+    <link rel="icon" type="image/png" href="favicon-32x32.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="resume-page">
+    <nav class="animate-init-down">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="index.html">About & Contact</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="experience.html">Experience</a></li>
+                <li><a href="research.html">Research</a></li>
+                <li><a href="competitions.html">Competitions</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="resume.html" class="active">Resume</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="resume-container animate-init-up">
+        <div class="resume-top-bar">
+            <h2>Resume</h2>
+            <a href="ResumeJacobYousif.pdf" download="ResumeJacobYousif.pdf" class="resume-btn">
+                <svg class="resume-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download My Resume!
+            </a>
+        </div>
+
+        <div class="resume-viewer">
+            <img src="ResumeJacobYousif.png" alt="Jacob Yousif Resume" class="resume-image" onclick="openModal(this)">
+        </div>
+    </main>
+
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="expandedImg">
+        <div id="caption"></div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Jacob Yousif. Created with GitHub Pages.
+    </div>
+
+    <script src="port.js"></script>
+</body>
+</html>
+<!-- resume.html -->

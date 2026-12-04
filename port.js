@@ -37,9 +37,10 @@ window.openModal = function(imgElement) {
     const captionText = document.getElementById("caption")
 
     if (modal && modalImg && captionText) {
-        modal.style.display = "block"
-        modalImg.src = imgElement.src 
-        captionText.innerHTML = imgElement.alt 
+        modal.style.display = "flex"
+        modalImg.src = imgElement.src
+        modalImg.alt = imgElement.alt
+        captionText.textContent = imgElement.alt
     }
 }
 // Opens the image modal popup
@@ -59,6 +60,13 @@ window.onclick = function(event) {
     }
 }
 // Closes the image modal if the user clicks outside the content
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        window.closeModal()
+    }
+})
+// Closes the image modal when pressing Escape
 
 const observerOptions = {
     root: null,
