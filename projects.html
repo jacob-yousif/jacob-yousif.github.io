@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jacob Yousif - Research &amp; Projects</title>
     <link rel="icon" type="image/png" href="favicon-32x32.png">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
     <nav class="animate-init-down">
@@ -44,6 +44,7 @@
                 <button type="button" class="tag-filter-btn" data-tag="ai" onclick="filterByTag('ai')">AI</button>
                 <button type="button" class="tag-filter-btn" data-tag="javafx" onclick="filterByTag('javafx')">JavaFX</button>
                 <button type="button" class="tag-filter-btn" data-tag="iot" onclick="filterByTag('iot')">IoT</button>
+                <button type="button" class="tag-filter-btn" data-tag="game dev" onclick="filterByTag('game dev')">Game Dev</button>
                 <button type="button" class="tag-filter-btn tag-filter-personal" data-tag="personal projects" onclick="filterByTag('personal projects')">Personal Projects</button>
                 <button type="button" class="tag-filter-btn tag-filter-contributed" data-tag="contributed" onclick="filterByTag('contributed')">Contributed</button>
             </div>
@@ -65,7 +66,7 @@
             <div class="project-card" data-tags="python|ai">
                 <div class="item-header">
                     <span class="title">Undergraduate Educational AI Research - Part-Time</span>
-                    <span class="date">February 2026 - May 2026</span>
+                    <span class="date">February 2026 - May 2027</span>
                 </div>
                 <div class="project-tags">
                     <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
@@ -210,7 +211,7 @@
 
             <div class="project-card" data-tags="iot|contributed">
                 <div class="project-header">
-                    <span class="title">Smart Home System (ELEE 4680)</span>
+                    <span class="title">Smart Home System</span>
                     <a href="https://github.com/Alamin512/Smart-Home-System---ELEE-4860" target="_blank" class="view-code-btn">View Code</a>
                 </div>
                 <div class="project-tags">
@@ -264,6 +265,104 @@
                 </div>
                 <p>Developed a C++ program allowing users to purchase tickets, view a seating chart, and access specific seat details, displaying strong problem-solving and software development skills.
                 </p>
+            </div>
+
+            <div class="project-card" data-tags="game dev|personal projects">
+                <div class="project-header">
+                    <span class="title">Astral Insects</span>
+                    <a href="https://jacobi27.itch.io/astral-insects" target="_blank" rel="noopener noreferrer" class="view-code-btn">View on itch.io</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('game dev')">Game Dev</button>
+                    <button type="button" class="project-tag project-tag-personal" onclick="filterByTag('personal projects')">Personal Projects</button>
+                </div>
+                <p>A 3D first-person action shooter built for CAS 117 on Windows and macOS where players blast hostile space insects across multi-level arenas with blaster health tracking and score pickups. Expanded with custom modifications including two new levels and a QueenBoss enemy encounter.
+                </p>
+                <div class="project-gallery">
+                    <img src="AstralInsects1.png" alt="Astral Insects - QueenBoss Encounter in First-Person Arena" onclick="openModal(this)">
+                    <img src="AstralInsects2.png" alt="Astral Insects - Ground and Flying Insect Combat" onclick="openModal(this)">
+                    <img src="AstralInsects3.png" alt="Astral Insects - S.P.A.C.E. Wing Level" onclick="openModal(this)">
+                    <img src="AstralInsects4.png" alt="Astral Insects - Main Menu" onclick="openModal(this)">
+                </div>
+            </div>
+
+            <div class="project-card" data-tags="game dev|personal projects">
+                <div class="project-header">
+                    <span class="title">2D Shooter</span>
+                    <a href="https://jacobi27.itch.io/2d-shooter-final" target="_blank" rel="noopener noreferrer" class="view-code-btn">View on itch.io</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('game dev')">Game Dev</button>
+                    <button type="button" class="project-tag project-tag-personal" onclick="filterByTag('personal projects')">Personal Projects</button>
+                </div>
+                <p>A 2D top-down Unity space shooter ("A Cosmic Adventure!") built for CAS 117 and playable in the browser as well as on Windows and macOS. Players battle waves of alien ships surrounded by asteroid borders, black holes, and planets, expanded with second and third levels, a level-three boss enemy, and firing-speed power-ups on every level.
+                </p>
+                <div class="project-gallery">
+                    <img src="Shooter2D_1.png" alt="2D Shooter - Space Combat and High Score HUD" onclick="openModal(this)">
+                    <img src="Shooter2D_2.png" alt="2D Shooter - A Cosmic Adventure! Title Menu" onclick="openModal(this)">
+                    <img src="Shooter2D_3.png" alt="2D Shooter - Level Layout with Black Holes and Planets" onclick="openModal(this)">
+                    <img src="Shooter2D_4.png" alt="2D Shooter - Boss Enemy and Game Over Screen" onclick="openModal(this)">
+                </div>
+            </div>
+
+            <div class="project-card" data-tags="game dev|personal projects">
+                <div class="project-header">
+                    <span class="title">2D Platformer</span>
+                    <a href="https://jacobi27.itch.io/2d-platformer" target="_blank" rel="noopener noreferrer" class="view-code-btn">View on itch.io</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('game dev')">Game Dev</button>
+                    <button type="button" class="project-tag project-tag-personal" onclick="filterByTag('personal projects')">Personal Projects</button>
+                </div>
+                <p>A 2D space-themed Unity platformer ("Galactic Exploration!") created for CAS 117 on Windows and macOS featuring multi-stage obstacle courses, hazardous pools, and score tracking. Extended with two new levels, a new enemy type, and a power-up granting an extra jump.
+                </p>
+                <div class="project-gallery">
+                    <img src="Platformer2D_1.png" alt="2D Platformer - Astronaut Navigating Hazard Pools" onclick="openModal(this)">
+                    <img src="Platformer2D_2.png" alt="2D Platformer - Armored and Slime Enemies with Double-Jump Powerup" onclick="openModal(this)">
+                    <img src="Platformer2D_3.png" alt="2D Platformer - Cavern Stage with Flying Drones" onclick="openModal(this)">
+                    <img src="Platformer2D_4.png" alt="2D Platformer - Galactic Exploration! Main Menu" onclick="openModal(this)">
+                </div>
+            </div>
+
+            <div class="project-card" data-tags="game dev|personal projects">
+                <div class="project-header">
+                    <span class="title">Solar System</span>
+                    <a href="https://jacobi27.itch.io/solar-system" target="_blank" rel="noopener noreferrer" class="view-code-btn">View on itch.io</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('game dev')">Game Dev</button>
+                    <button type="button" class="project-tag project-tag-personal" onclick="filterByTag('personal projects')">Personal Projects</button>
+                </div>
+                <p>An interactive 3D Solar System simulation released for macOS depicting orbiting planets, moons, comet trails, and a picture-in-picture overview camera. Modified by adding Mars, Jupiter, and Uranus and adjusting the camera angle to better frame the planets.
+                </p>
+                <div class="project-gallery">
+                    <img src="SolarSystem1.png" alt="Solar System - Jupiter, Mars, Earth, Sun, and Overview Minimap" onclick="openModal(this)">
+                    <img src="SolarSystem2.png" alt="Solar System - Wide Planetary Orbit View" onclick="openModal(this)">
+                    <img src="SolarSystem3.png" alt="Solar System - Close-Up of Jupiter and Comet Trail" onclick="openModal(this)">
+                </div>
+            </div>
+
+            <div class="project-card" data-tags="game dev|personal projects|contributed">
+                <div class="project-header">
+                    <span class="title">Arburbs (Spartasoft)</span>
+                    <a href="https://saltylily.itch.io/arburbs-spartasoft" target="_blank" rel="noopener noreferrer" class="view-code-btn">View on itch.io</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('game dev')">Game Dev</button>
+                    <button type="button" class="project-tag project-tag-personal" onclick="filterByTag('personal projects')">Personal Projects</button>
+                    <button type="button" class="project-tag project-tag-contributed" onclick="filterByTag('contributed')">Contributed</button>
+                </div>
+                <p>An inverted "plant builder" puzzle game created by a four-person team for the 2023 Online Spartasoft Summer Game Jam (updated from their GMTK 2023 entry). Players reclaim a pre-built city by dragging and dropping bushes, moss, fungus, and vine-dropping trees onto valid metal, glass, and brick tiles under a limited fertilizer budget.
+                </p>
+                <p class="project-contrib">
+                    <strong>My Contribution:</strong> Composed the game's original music soundtrack as part of the four-person team alongside the programming, art, and design leads.
+                </p>
+                <div class="project-gallery">
+                    <img src="Arburbs1.png" alt="Arburbs - Title Screen" onclick="openModal(this)">
+                    <img src="Arburbs2.jpg" alt="Arburbs - Reclaiming Metal and Brick Tiles with Fungus and Moss" onclick="openModal(this)">
+                    <img src="Arburbs3.jpg" alt="Arburbs - Vine-Spreading Tree and Reclamation Gameplay" onclick="openModal(this)">
+                    <img src="Arburbs4.jpg" alt="Arburbs - Completed City Skyline Summary Screen" onclick="openModal(this)">
+                </div>
             </div>
 
             <div id="more-projects" style="display: none;">
@@ -438,6 +537,6 @@
         &copy; 2026 Jacob Yousif. Created with GitHub Pages.
     </div>
 
-    <script src="port.js?v=3"></script>
+    <script src="port.js?v=4"></script>
 </body>
 </html>

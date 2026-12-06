@@ -123,6 +123,67 @@ window.searchAndFilterProjects = function() {
 }
 // Filters research and project cards by active tab, tag, and search query
 
+const RESUME_LINKS = [
+    {
+        href: "https://www.linkedin.com/in/-jacobyousif/",
+        label: "Open Jacob Yousif LinkedIn Profile",
+        title: "LinkedIn — https://www.linkedin.com/in/-jacobyousif/",
+        external: true,
+        rect: { left: 44.83, top: 5.90, width: 7.14, height: 2.16 }
+    },
+    {
+        href: "https://jacob-yousif.github.io",
+        label: "Open Portfolio Website",
+        title: "Portfolio — https://jacob-yousif.github.io",
+        external: true,
+        rect: { left: 52.71, top: 5.90, width: 6.95, height: 2.16 }
+    },
+    {
+        href: "https://github.com/jacob-yousif",
+        label: "Open Jacob Yousif GitHub Profile",
+        title: "GitHub — https://github.com/jacob-yousif",
+        external: true,
+        rect: { left: 60.41, top: 5.90, width: 5.99, height: 2.16 }
+    },
+    {
+        href: "mailto:Yousifjs@udmercy.edu",
+        label: "Email Yousifjs@udmercy.edu",
+        title: "Email — Yousifjs@udmercy.edu",
+        external: false,
+        rect: { left: 67.06, top: 5.90, width: 18.20, height: 2.16 }
+    },
+    {
+        href: "https://jacobi27.itch.io/",
+        label: "Open Jacob Yousif Itch.io Game Development Projects",
+        title: "Game Development — https://jacobi27.itch.io/",
+        external: true,
+        rect: { left: 39.77, top: 88.22, width: 17.79, height: 2.16 }
+    }
+]
+
+function renderResumeHotspots(container) {
+    if (!container) return
+    container.querySelectorAll('.resume-hotspot').forEach(el => el.remove())
+
+    RESUME_LINKS.forEach(item => {
+        const link = document.createElement('a')
+        link.className = 'resume-hotspot'
+        link.href = item.href
+        link.setAttribute('aria-label', item.label)
+        link.title = item.title
+        if (item.external) {
+            link.target = '_blank'
+            link.rel = 'noopener noreferrer'
+        }
+        link.style.left = `${item.rect.left}%`
+        link.style.top = `${item.rect.top}%`
+        link.style.width = `${item.rect.width}%`
+        link.style.height = `${item.rect.height}%`
+        container.appendChild(link)
+    })
+}
+// Renders interactive link overlays aligned to the resume PDF coordinates
+
 function ensureImageModal() {
     let modal = document.getElementById("imageModal")
     if (modal) return modal
@@ -132,7 +193,9 @@ function ensureImageModal() {
     modal.className = "modal"
     modal.innerHTML = `
         <span class="close" onclick="closeModal()">&times;</span>
-        <img class="modal-content" id="expandedImg">
+        <div class="modal-stage" id="modalStage">
+            <img class="modal-content" id="expandedImg">
+        </div>
         <div id="caption"></div>
     `
     document.body.appendChild(modal)
@@ -142,6 +205,7 @@ function ensureImageModal() {
 
 window.openModal = function(imgElement) {
     const modal = ensureImageModal()
+    const modalStage = document.getElementById("modalStage")
     const modalImg = document.getElementById("expandedImg")
     const captionText = document.getElementById("caption")
 
@@ -150,6 +214,16 @@ window.openModal = function(imgElement) {
         modalImg.src = imgElement.src
         modalImg.alt = imgElement.alt
         captionText.textContent = imgElement.alt
+
+        if (modalStage) {
+            const isResume = Boolean(imgElement.closest('[data-resume-hotspots]'))
+            modalStage.classList.toggle('is-resume', isResume)
+            if (isResume) {
+                renderResumeHotspots(modalStage)
+            } else {
+                modalStage.querySelectorAll('.resume-hotspot').forEach(el => el.remove())
+            }
+        }
     }
 }
 // Opens the image modal popup
@@ -164,7 +238,7 @@ window.closeModal = function() {
 
 window.onclick = function(event) {
     const modal = document.getElementById("imageModal")
-    if (modal && event.target === modal) {
+    if (modal && (event.target === modal || event.target === document.getElementById("modalStage"))) {
         window.closeModal()
     }
 }
@@ -220,6 +294,9 @@ function renderContactSidebar() {
 
 renderContactSidebar()
 // Populates the shared Contact sidebar across all pages
+
+document.querySelectorAll('[data-resume-hotspots]').forEach(renderResumeHotspots)
+// Adds clickable links matching the embedded URLs in ResumeJacobYousif.png
 
 const scrollRevealElements = document.querySelectorAll('.scroll-reveal')
 if (scrollRevealElements.length > 0) {
