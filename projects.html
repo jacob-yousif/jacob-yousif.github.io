@@ -3,33 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jacob Yousif - Projects</title>
+    <title>Jacob Yousif - Research &amp; Projects</title>
     <link rel="icon" type="image/png" href="favicon-32x32.png">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
     <nav class="animate-init-down">
         <div class="nav-container">
+            <a href="index.html" class="nav-brand">Jacob Yousif</a>
             <ul class="nav-links">
-                <li><a href="index.html">About & Contact</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="experience.html">Experience</a></li>
-                <li><a href="research.html">Research</a></li>
+                <li><a href="index.html">About</a></li>
+                <li><a href="experience.html">Education, Experience &amp; Skills</a></li>
+                <li><a href="projects.html" class="active">Research &amp; Projects</a></li>
                 <li><a href="competitions.html">Competitions</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-                <li><a href="skills.html">Skills</a></li>
                 <li><a href="resume.html">Resume</a></li>
             </ul>
         </div>
     </nav>
 
-    <div class="container">
-        <section id="projects" class="animate-init-up">
+    <div class="page-layout">
+        <div class="container">
+        <div class="projects-controls animate-init-up">
+            <div class="projects-controls-top">
+                <div class="filter-tabs" role="tablist" aria-label="Filter sections">
+                    <button type="button" class="filter-tab active" data-filter="all" onclick="filterProjects('all', this)">All</button>
+                    <button type="button" class="filter-tab" data-filter="research" onclick="filterProjects('research', this)">Research</button>
+                    <button type="button" class="filter-tab" data-filter="projects" onclick="filterProjects('projects', this)">Projects</button>
+                </div>
+                <input type="search" id="projectSearch" class="project-search-input" placeholder="Search by title, tech, or tag..." aria-label="Search research and projects" oninput="searchAndFilterProjects()">
+            </div>
+            <div class="tag-filters" aria-label="Filter by tag">
+                <span class="tag-filters-label">Tags:</span>
+                <button type="button" class="tag-filter-btn active" data-tag="all" onclick="filterByTag('all')">All Tags</button>
+                <button type="button" class="tag-filter-btn" data-tag="python" onclick="filterByTag('python')">Python</button>
+                <button type="button" class="tag-filter-btn" data-tag="java" onclick="filterByTag('java')">Java</button>
+                <button type="button" class="tag-filter-btn" data-tag="c++" onclick="filterByTag('c++')">C++</button>
+                <button type="button" class="tag-filter-btn" data-tag="javascript" onclick="filterByTag('javascript')">JavaScript</button>
+                <button type="button" class="tag-filter-btn" data-tag="sql" onclick="filterByTag('sql')">SQL</button>
+                <button type="button" class="tag-filter-btn" data-tag="html" onclick="filterByTag('html')">HTML</button>
+                <button type="button" class="tag-filter-btn" data-tag="ai" onclick="filterByTag('ai')">AI</button>
+                <button type="button" class="tag-filter-btn" data-tag="javafx" onclick="filterByTag('javafx')">JavaFX</button>
+                <button type="button" class="tag-filter-btn" data-tag="iot" onclick="filterByTag('iot')">IoT</button>
+                <button type="button" class="tag-filter-btn tag-filter-personal" data-tag="personal projects" onclick="filterByTag('personal projects')">Personal Projects</button>
+                <button type="button" class="tag-filter-btn tag-filter-contributed" data-tag="contributed" onclick="filterByTag('contributed')">Contributed</button>
+            </div>
+        </div>
+
+        <section id="research" class="animate-init-up" data-category="research">
+            <h2>Research Projects</h2>
+
+            <div class="research-institution">
+                <div class="research-institution-logo">
+                    <img src="Detroit_Mercy_Logo.png" alt="University of Detroit Mercy Logo" width="36" height="36">
+                </div>
+                <div>
+                    <div class="research-institution-name">University of Detroit Mercy</div>
+                    <div class="research-institution-dept">Computer Science Department — Undergraduate Research</div>
+                </div>
+            </div>
+
+            <div class="project-card" data-tags="python|ai">
+                <div class="item-header">
+                    <span class="title">Undergraduate Educational AI Research - Part-Time</span>
+                    <span class="date">February 2026 - May 2026</span>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
+                </div>
+                <div class="research-meta">
+                    <strong>Faculty Advisors:</strong> Dr. Avishek Mukherjee, Dr. Caitlin Snyder, and Dr. Mina Maleki
+                </div>
+                <p>
+                    Developed an intelligent backend script to use ChatGPT API that serves as an on-demand game designer. It actively reads user input regarding their hobbies and preferred subjects, then successfully prompts the AI to generate a complete educational game featuring customized mechanics, unique thematic elements, and multiple progressive difficulty levels.
+                </p>
+            </div>
+
+            <div class="project-card" data-tags="python|ai|contributed">
+                <div class="project-header">
+                    <div class="project-title-group">
+                        <span class="title">Undergraduate Research Fellow Internship</span>
+                        <span class="date">May 2025 - August 2025</span>
+                    </div>
+                    <a href="https://github.com/snyderc6/AI-ILE-Research" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
+                    <button type="button" class="project-tag project-tag-contributed" onclick="filterByTag('contributed')">Contributed</button>
+                </div>
+                <div class="research-meta">
+                    <strong>Faculty Advisor:</strong> Dr. Caitlin Snyder
+                </div>
+                <p>An Intelligent Learning Environment (ILE) research project led by Dr. Caitlin Snyder investigating how synthetic student interaction data and Bayesian Knowledge Tracing (pyBKT) can model student learning and predict knowledge mastery over time.
+                </p>
+                <p class="project-contrib">
+                    <strong>My Contribution:</strong> Generated, cleaned, and analyzed synthetic student datasets across simulated learning personalities using the ChatGPT API, Python, and Pandas, resolved dataset skill-name formatting issues, ran pyBKT mastery evaluations and prediction exports, and presented findings at the November 2025 UDM Engineering &amp; Science Research Symposium and April 2026 UDM Celebration of Scholarly Achievement (CSACE).
+                </p>
+                <div class="project-gallery">
+                    <img src="IMG_4292.JPG" alt="Jacob Presenting his Research" onclick="openModal(this)">
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="animate-init-up" data-category="projects">
             <h2>Relevant Projects</h2>
 
-            <div class="project-card">
-                <div class="item-header">
+            <div class="project-card" data-tags="python">
+                <div class="project-header">
                     <span class="title">Motion Controlled Baseball: Real-Time Swing Detection Using IMU Sensors</span>
+                    <a href="https://github.com/jacob-yousif/Super_Mega_Ultra_Baseball_Blaster" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
                 </div>
                 <p>This project explores a tactile way to play digital sports by building a baseball simulator that uses a controller for a physical bat. Using a Raspberry Pi and an IMU sensor, we developed a system that tracks real-world motion and translates it into a Python-based game. Instead of just pressing a button to swing, the player physically mimics a batting motion; the sensor captures the acceleration, angular velocity, and rotational coordinates, which the software then processes to determine if the hit was a home run or a foul ball.
                 </p>
@@ -40,14 +126,17 @@
                     <img src="SMUBB3.png" alt="Motion Controlled Baseball - Bat Contact Mid-Swing" onclick="openModal(this)">
                     <img src="SMUBB4.png" alt="Motion Controlled Baseball - Follow-Through Hit" onclick="openModal(this)">
                 </div>
-                <a href="https://github.com/jacob-yousif/Python-Project" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
             </div>
 
-            <div class="project-card">
-                <div class="item-header">
+            <div class="project-card" data-tags="python|ai|personal projects">
+                <div class="project-header">
                     <span class="title">Chess AI Bot</span>
+                    <a href="https://github.com/jacob-yousif/AI-Generated-Chess-Bot" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
+                    <button type="button" class="project-tag project-tag-personal" onclick="filterByTag('personal projects')">Personal Projects</button>
                 </div>
                 <p>Programmed a chess AI bot with the user of Large Language Models to learn more about Python and how AIs function. The user is able to play a full chess game against the bot. The more full games the bot plays, the more it learns.
                 </p>
@@ -55,25 +144,29 @@
                     <img src="Chess1.png" alt="Chess AI Bot - Starting Position" onclick="openModal(this)">
                     <img src="Chess2.png" alt="Chess AI Bot - Mid-Game Position" onclick="openModal(this)">
                 </div>
-                <a href="https://github.com/jacob-yousif/AI-Generated-Chess-Bot" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
             </div>
 
-            <div class="project-card">
-                <div class="item-header">
+            <div class="project-card" data-tags="python|ai">
+                <div class="project-header">
                     <span class="title">Connect 4 AI Bot</span>
+                    <a href="https://github.com/jacob-yousif/Connect4-AI" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
                 </div>
                 <p>Programmed a Connect4 AI bot that the user can play against. There are two seperate versions (V1 has no heuristic, while V2 uses a heatmap). The Bot uses an Minimax with Alpha Beta Pruning Search Algorithm.
                 </p>
-                <a href="https://github.com/jacob-yousif/Connect4-AI" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
             </div>
 
-            <div class="project-card">
-                <div class="item-header">
+            <div class="project-card" data-tags="java|ai">
+                <div class="project-header">
                     <span class="title">AI Generated Escape Room Game</span>
+                    <a href="https://github.com/jacob-yousif/AI-Game-Java" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('java')">Java</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
                 </div>
                 <p>Utilized Large Language Models (LLMs) to generate a real-time escape room game. The 2D game consisted of puzzles, an active threat, an inventory system, and a time limit. Optimized API prompt engineering to minimize bugs and ensure puzzles were logically sound.
                 </p>
@@ -82,14 +175,15 @@
                     <img src="Escape2.png" alt="AI Generated Escape Room Game - Unlocking Doors with Collected Key" onclick="openModal(this)">
                     <img src="Escape3.png" alt="AI Generated Escape Room Game - Caught by Active Threat (Game Over)" onclick="openModal(this)">
                 </div>
-                <a href="https://github.com/jacob-yousif/AI-Game-Java" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
             </div>
 
-            <div class="project-card">
-                <div class="item-header">
+            <div class="project-card" data-tags="html">
+                <div class="project-header">
                     <span class="title">Fictional Restaurant Website</span>
+                    <a href="https://github.com/jacob-yousif/Fictional-Restaurant-Website-HTML" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('html')">HTML</button>
                 </div>
                 <p>Developed a website that a fictional restaurant may use. The website features a home page, menu, reviews from customers, and a contact page.
                 </p>
@@ -99,14 +193,45 @@
                     <img src="Web3.png" alt="Fictional Restaurant Website - Lunch and Dinner Menu" onclick="openModal(this)">
                     <img src="Web4.png" alt="Fictional Restaurant Website - Customer Reviews & Form" onclick="openModal(this)">
                 </div>
-                <a href="https://github.com/jacob-yousif/Fictional-Restaurant-Website-HTML" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
             </div>
 
-            <div class="project-card">
-                <div class="item-header">
+            <div class="project-card" data-tags="javascript|sql">
+                <div class="project-header">
+                    <span class="title">Marketplace API</span>
+                    <a href="https://github.com/jacob-yousif/marketplace-api" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('javascript')">JavaScript</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('sql')">SQL</button>
+                </div>
+                <p>Built a RESTful backend API using Node.js, Express, and Neon serverless PostgreSQL (SQL) for a multi-user digital marketplace. Implemented endpoints to create, view, and delete user profiles with balances, list and add products, process purchases with ownership and balance validation, and summarize user inventories, tested with a Postman collection.
+                </p>
+            </div>
+
+            <div class="project-card" data-tags="iot|contributed">
+                <div class="project-header">
+                    <span class="title">Smart Home System (ELEE 4680)</span>
+                    <a href="https://github.com/Alamin512/Smart-Home-System---ELEE-4860" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('iot')">IoT</button>
+                    <button type="button" class="project-tag project-tag-contributed" onclick="filterByTag('contributed')">Contributed</button>
+                </div>
+                <p>A remote smart home control and telemetry system operating across residential NAT boundaries over MQTT v5.0 and TCP/TLS 1.3 (port 8883). A remote web dashboard communicates via HTTPS/WSS with a cloud REST API and MQTT broker, relaying validated JSON command payloads to an edge hub that controls physical GPIO hardware (LED relay) with timeout handling and Last Will connectivity tracking.
+                </p>
+                <p class="project-contrib">
+                    <strong>My Contribution:</strong> Designed the network topology, set up the ESP32/Raspberry Pi edge hub and GPIO hardware actuation, and authored the repository's system architecture diagram, MQTT topic specification, and JSON message schemas.
+                </p>
+            </div>
+
+            <div class="project-card" data-tags="java|javafx">
+                <div class="project-header">
                     <span class="title">Hangman Game</span>
+                    <a href="https://github.com/jacob-yousif/Hangman-Java" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('java')">Java</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('javafx')">JavaFX</button>
                 </div>
                 <p>Developed a JavaFX program displaying a GUI that selects a word at random and allows the user to guess letters until they guess the word, or complete the hangman.
                 </p>
@@ -115,126 +240,183 @@
                     <img src="Hangman2.png" alt="Hangman Game - Mid-Game Guessing" onclick="openModal(this)">
                     <img src="Hangman3.png" alt="Hangman Game - Winning the Game" onclick="openModal(this)">
                 </div>
-                <a href="https://github.com/jacob-yousif/Hangman-Java" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
             </div>
 
-            <div class="project-card">
-                <div class="item-header">
+            <div class="project-card" data-tags="c++">
+                <div class="project-header">
                     <span class="title">Library Management System</span>
+                    <a href="https://github.com/jacob-yousif/Library-Management-System-ProgrammingII" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('c++')">C++</button>
                 </div>
                 <p>Wrote a C++ program enabling users to check out, search for, and return books, while allowing administrators to manage users and library inventory.
                 </p>
-                <a href="https://github.com/jacob-yousif/Library-Management-System-ProgrammingII" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
             </div>
 
-            <div class="project-card">
-                <div class="item-header">
+            <div class="project-card" data-tags="c++">
+                <div class="project-header">
                     <span class="title">Theater Seating</span>
+                    <a href="https://github.com/jacob-yousif/Theater-Seating-ProgrammingI" target="_blank" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('c++')">C++</button>
                 </div>
                 <p>Developed a C++ program allowing users to purchase tickets, view a seating chart, and access specific seat details, displaying strong problem-solving and software development skills.
                 </p>
-                <a href="https://github.com/jacob-yousif/Theater-Seating-ProgrammingI" target="_blank" class="view-code-btn">
-                    View Code
-                </a>
             </div>
 
             <div id="more-projects" style="display: none;">
-                <div class="project-card">
+                <div class="project-card" data-tags="python|ai">
                     <div class="project-header">
                         <span class="title">Sliding Puzzle A* Search Bot</span>
                         <a href="https://github.com/jacob-yousif/SlidingPuzzle-AI" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                        <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
+                    </div>
+                    <p>Implemented an A* search solver in Python using a priority queue (heapq) and a misplaced-tile heuristic to compute the optimal sequence of moves for solving a 3x3 sliding puzzle.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="python">
                     <div class="project-header">
                         <span class="title">Elevator Simulation Program</span>
                         <a href="https://github.com/jacob-yousif/Elevator-Python" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    </div>
+                    <p>Built an object-oriented Python simulation modeling a multi-floor building and elevator system that tracks passenger requests, current and destination floors, and state updates until all riders reach their destinations.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="python">
                     <div class="project-header">
                         <span class="title">Pacman Game</span>
                         <a href="https://github.com/jacob-yousif/PacmanGame-Python" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    </div>
+                    <p>Created a terminal-based grid Pacman game in Python that loads maps from a text file, tracks player direction and visited paths, avoids obstacles, and collects items across the board.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="python">
                     <div class="project-header">
                         <span class="title">Sliding Puzzle App (Python w/ GUI)</span>
                         <a href="https://github.com/jacob-yousif/Sliding_Puzzle-Python" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    </div>
+                    <p>Developed a Python GUI sliding puzzle application using Tkinter, Pillow (PIL), and NumPy that slices an uploaded or sample image into tiles and tracks tile positions until solved.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="java|javafx">
                     <div class="project-header">
                         <span class="title">Pizza Builder App</span>
                         <a href="https://github.com/jacob-yousif/Pizza-Java" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('java')">Java</button>
+                        <button type="button" class="project-tag" onclick="filterByTag('javafx')">JavaFX</button>
+                    </div>
+                    <p>Built a JavaFX GUI application that lets users customize pizza sizes, crusts, sauces, cheeses, and toppings with a live visual preview, reset orders, or export an image of their finished pizza.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="c++">
                     <div class="project-header">
                         <span class="title">Avengers Seating System</span>
                         <a href="https://github.com/jacob-yousif/Seat-the-Avengers-Data-Structures" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('c++')">C++</button>
+                    </div>
+                    <p>Implemented a C++ seating assignment system using stacks and queues to seat Avengers and regular restaurant guests from an input file, giving Avengers priority seats with overflow into regular seating.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="python">
                     <div class="project-header">
                         <span class="title">Battery Program</span>
                         <a href="https://github.com/jacob-yousif/Battery-Python" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    </div>
+                    <p>Created a Python terminal application that renders an ASCII battery indicator displaying current charge percentage and lets users consume power, recharge, drain, or quit.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="java">
                     <div class="project-header">
                         <span class="title">Rock Collector Game</span>
                         <a href="https://github.com/jacob-yousif/Rock-Collector-Java" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('java')">Java</button>
+                    </div>
+                    <p>Developed a Java grid navigation program that processes movement and turn commands (Move, Turn Left, Turn Right) while avoiding forbidden coordinates to calculate total rocks collected.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="c++">
                     <div class="project-header">
                         <span class="title">Wizard Bank System</span>
                         <a href="https://github.com/jacob-yousif/Wizard-Bank-Data-Structures" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('c++')">C++</button>
+                    </div>
+                    <p>Built an object-oriented C++ banking system for wizards supporting deposits, withdrawals, automatic currency redistribution and conversion, filtered transaction statements, and account analytics.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="java">
                     <div class="project-header">
                         <span class="title">Hourglass System</span>
                         <a href="https://github.com/jacob-yousif/Hourglass-Java" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('java')">Java</button>
+                    </div>
+                    <p>Created a Java console program that renders an interactive character-based hourglass with customizable border and fill symbols, stepping forward or backward through sand states and resetting via commands.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="c++">
                     <div class="project-header">
                         <span class="title">Course Registration System</span>
                         <a href="https://github.com/jacob-yousif/Course-Registration-System-ProgrammingII" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('c++')">C++</button>
+                    </div>
+                    <p>Developed a C++ course registration application using hash maps (unordered_map) and object-oriented course and lab classes so students can browse offerings, enroll in courses, and manage their schedule.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="c++">
                     <div class="project-header">
                         <span class="title">Text-Based Adventure Game</span>
                         <a href="https://github.com/jacob-yousif/Adventure-Game-ProgrammingII" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('c++')">C++</button>
+                    </div>
+                    <p>Built a multi-class C++ text-based escape room adventure featuring interconnected rooms, an inventory and item-use system, timed puzzles, and an active killer threat.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="c++">
                     <div class="project-header">
                         <span class="title">Pig Dice Game</span>
                         <a href="https://github.com/jacob-yousif/Dice-Game-ProgrammingI" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('c++')">C++</button>
+                    </div>
+                    <p>Created a C++ console implementation of the dice game Pig where a player competes against a CPU opponent, choosing when to roll or hold to reach 100 points first.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="c++">
                     <div class="project-header">
                         <span class="title">Dice Roll Doubles Game</span>
                         <a href="https://github.com/jacob-yousif/Dice-Roll-Doubles-ProgrammingI" target="_blank" class="view-code-btn">View Code</a>
                     </div>
+                    <div class="project-tags">
+                        <button type="button" class="project-tag" onclick="filterByTag('c++')">C++</button>
+                    </div>
+                    <p>Developed a C++ console betting game starting with a $500 balance where players wager on rolling doubles with two six-sided dice until cashing out or running out of funds.</p>
                 </div>
-                <div class="project-card">
+                <div class="project-card" data-tags="">
                     <div class="project-header">
                         <span class="title">Even more projects on my <a href="https://github.com/jacob-yousif">GitHub Profile</a>!</span>
                     </div>
                 </div>
             </div>
         
-            <div style="text-align: center; margin-top: 2rem;">
+            <div id="view-more-wrapper" style="text-align: center; margin-top: 2rem;">
                 <button id="view-more-btn" onclick="toggleProjects()" class="view-code-btn" style="cursor: pointer;">
                     View More Projects
                 </button>
@@ -242,19 +424,20 @@
 
         </section>
 
-        <button onclick="window.scrollToTop()" id="backToTop" title="🖱️ Scroll to the Top!">↑</button>
-    </div>
+        <div id="noProjectResults" class="no-results-msg">
+            No matching research or projects found.
+        </div>
 
-    <div id="imageModal" class="modal">
-        <span class="close" onclick="closeModal()">&times;</span>
-        <img class="modal-content" id="expandedImg">
-        <div id="caption"></div>
+        <button onclick="scrollToTop()" id="backToTop" title="🖱️ Scroll to the Top!">↑</button>
+        </div>
+
+        <aside id="contact" class="contact-sidebar animate-init-up"></aside>
     </div>
 
     <div class="footer">
         &copy; 2026 Jacob Yousif. Created with GitHub Pages.
     </div>
 
-    <script src="port.js?v=2"></script>
+    <script src="port.js?v=3"></script>
 </body>
 </html>
