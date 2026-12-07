@@ -112,7 +112,7 @@
 
             <div class="project-card" data-tags="python">
                 <div class="project-header">
-                    <span class="title">Motion Controlled Baseball: Real-Time Swing Detection Using IMU Sensors</span>
+                    <span class="title">Motion Controlled Baseball: Real-Time Swing Detection Using Inertial Measurement Unit (IMU) Sensors</span>
                     <a href="https://github.com/jacob-yousif/Super_Mega_Ultra_Baseball_Blaster" target="_blank" class="view-code-btn">View Code</a>
                 </div>
                 <div class="project-tags">
@@ -157,6 +157,37 @@
                     <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
                 </div>
                 <p>Programmed a Connect4 AI bot that the user can play against. There are two seperate versions (V1 has no heuristic, while V2 uses a heatmap). The Bot uses an Minimax with Alpha Beta Pruning Search Algorithm.
+                </p>
+            </div>
+
+            <div class="project-card" data-tags="python|ai">
+                <div class="project-header">
+                    <span class="title">Convolutional Neural Network (CNN) Image Classifier</span>
+                    <a href="https://github.com/jacob-yousif/ConvolutionalNeuralNetwork-AI" target="_blank" rel="noopener noreferrer" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
+                </div>
+                <p>Built a TensorFlow/Keras Convolutional Neural Network (CNN) in Python for AI coursework to perform binary cat vs. non-cat classification across an 8-class image dataset (150&times;150 resolution) with cross-dataset generalization testing on cleaned fish-vs.-cats images. Benchmarked the CNN across 10 random seed runs (reaching 91.23%&ndash;93.47% final validation accuracy) alongside PyTorch RNN and scikit-learn SVM baselines (averaging 74.73% accuracy across 100 runs) to test the difference between the 3 models.
+                </p>
+                <div class="project-gallery">
+                    <img src="CNN_ValidationPerEpoch.jpg" alt="CNN Validation Accuracy per Epoch Across 10 Runs" onclick="openModal(this)">
+                    <img src="CNN_FinalValidationAccuracies.png" alt="CNN Final Validation Accuracies Across 10 Random Seeds (0.9123 to 0.9347)" onclick="openModal(this)">
+                    <img src="CNN_SVMAccuracy100Runs.jpg" alt="SVM Baseline Accuracy Across 100 Runs (74.73% Average)" onclick="openModal(this)">
+                </div>
+            </div>
+
+            <div class="project-card" data-tags="python|ai">
+                <div class="project-header">
+                    <span class="title">Reflex Bot AI Agent</span>
+                    <a href="https://github.com/jacob-yousif/ReflexBot-Python" target="_blank" rel="noopener noreferrer" class="view-code-btn">View Code</a>
+                </div>
+                <div class="project-tags">
+                    <button type="button" class="project-tag" onclick="filterByTag('python')">Python</button>
+                    <button type="button" class="project-tag" onclick="filterByTag('ai')">AI</button>
+                </div>
+                <p>Developed a Python simple reflex agent for AI coursework that operates in a two-room environment while perceiving only the square it currently occupies. The agent inspects local status to clean dirty rooms or alternate between rooms until clean, exhaustively testing and scoring performance across all eight initial room states and starting locations.
                 </p>
             </div>
 
